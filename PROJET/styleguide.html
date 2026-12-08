@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styleguide — charte Atelier / Labo de fabrication</title>
+  <meta name="description" content="Validation visuelle des design tokens et composants de la charte Atelier / Labo de fabrication.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F4F4F5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="src/styles/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="src/styles/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles/brand-tokens.css">
+  <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="stylesheet" href="src/css/styleguide.css">
+  <script type="module" src="src/js/main.js"></script>
+</head>
+<body class="fm-base" data-page="styleguide">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="logo__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="#FACC15" stroke="#111827" stroke-width="2"/><path d="M7 9v9h8M15 18v6M25 9v15M19 9l6 7" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="square"/></svg>
+        <span data-brand></span>
+      </a>
+      <nav class="nav is-static" aria-label="Navigation">
+        <a href="#palette">Palette</a>
+        <a href="#typographie">Typo</a>
+        <a href="#boutons">Boutons</a>
+        <a href="#badges">Badges</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#alertes">Alertes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero fm-grid">
+      <div class="container">
+        <p class="eyebrow">Styleguide · brand-tokens.css</p>
+        <h1>Charte « Atelier / Labo de fabrication »</h1>
+        <p class="lead">Page de validation visuelle : chaque composant ci-dessous est rendu avec <span class="sg-code">src/styles/brand-tokens.css</span>, le fichier partagé avec SliceQuote et CutQuote DXF.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── PALETTE ───────────── -->
+    <section id="palette" class="sg-section">
+      <div class="container">
+        <h2>Palette</h2>
+        <div class="sg-grid">
+          <figure class="fm-card sg-swatch" aria-label="Fond page"><div class="sg-swatch__chip sg-bg-page">#F4F4F5</div><figcaption class="sg-swatch__meta"><b>--fm-bg</b>Fond page, gris atelier clair</figcaption></figure>
+          <figure class="fm-card sg-swatch" aria-label="Surface"><div class="sg-swatch__chip sg-bg-surface">#FFFFFF</div><figcaption class="sg-swatch__meta"><b>--fm-surface</b>Cartes, tableaux, champs</figcaption></figure>
+          <figure class="fm-card sg-swatch" aria-label="Bordure discrète"><div class="sg-swatch__chip sg-bg-border">#E4E4E7</div><figcaption class="sg-swatch__meta"><b>--fm-border</b>Filets discrets</figcaption></figure>
+          <figure class="fm-card sg-swatch" aria-label="Noir carbone"><div class="sg-swatch__chip sg-bg-ink">#111827</div><figcaption class="sg-swatch__meta"><b>--fm-ink</b>Texte principal et bordures techniques</figcaption></figure>
+          <figure class="fm-card sg-swatch" aria-label="Texte secondaire"><div class="sg-swatch__chip sg-bg-soft">#52525B</div><figcaption class="sg-swatch__meta"><b>--fm-ink-soft</b>Texte secondaire</figcaption></figure>
+          <figure class="fm-card sg-swatch" aria-label="Jaune industriel"><div class="sg-swatch__chip sg-bg-yellow">#FACC15</div><figcaption class="sg-swatch__meta"><b>--fm-yellow</b>Accent signalétique</figcaption></figure>
+          <figure class="fm-card sg-swatch" aria-label="Jaune industriel au survol"><div class="sg-swatch__chip sg-bg-yellow-hover">#EAB308</div><figcaption class="sg-swatch__meta"><b>--fm-yellow-hover</b>Survol de l'accent</figcaption></figure>
+        </div>
+        <div class="fm-alert fm-alert--warn sg-rule" role="note"><span class="fm-alert__title">Règle</span><span>Tout élément jaune porte du texte noir carbone <span class="mono">#111827</span> (contraste 11,6 : 1). Jamais de texte blanc sur jaune.</span></div>
+      </div>
+    </section>
+
+    <!-- ───────────── TYPOGRAPHIE ───────────── -->
+    <section id="typographie" class="sg-section">
+      <div class="container">
+        <h2>Typographie</h2>
+        <div class="sg-type">
+          <div><small>JetBrains Mono 800 · H1</small><h1>Chiffrage industriel</h1></div>
+          <div><small>JetBrains Mono 700 · H2</small><h2>Devis en quelques secondes</h2></div>
+          <div><small>JetBrains Mono 700 · H3</small><h3>Pass Atelier</h3></div>
+          <div><small>Inter 400 · texte</small><p>Déposez un fichier, obtenez le coût matière et le coût machine, puis exportez un devis PDF à votre marque. Inter est réservée aux paragraphes et aux textes juridiques.</p></div>
+          <div><small>Mono · prix</small><p class="fm-price">39 € <span class="fm-unit">une fois</span></p></div>
+          <div><small>Mono · unités</small><p class="mono">142 g · 6 h 20 · 0,18 m² · <span class="fm-unit">mm</span> 250 × 120 · 38,4 <span class="fm-unit">cm³</span></p></div>
+          <div><small>Mono · extensions</small><p><span class="fm-ext">.STL</span> · <span class="fm-ext">.3MF</span> · <span class="fm-ext">.DXF</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── BOUTONS ───────────── -->
+    <section id="boutons" class="sg-section">
+      <div class="container">
+        <h2>Boutons</h2>
+        <div class="sg-row">
+          <button class="fm-btn" type="button">Primaire</button>
+          <button class="fm-btn fm-btn--ghost" type="button">Secondaire</button>
+          <button class="fm-btn fm-btn--ink" type="button">Sombre</button>
+          <button class="fm-btn fm-btn--sm" type="button">Petit</button>
+          <button class="fm-btn" type="button" disabled>Désactivé</button>
+        </div>
+        <p class="muted">Survol : jaune <span class="mono">#EAB308</span> et ombre franche. Focus clavier : anneau jaune et noir (testez avec la touche Tab).</p>
+      </div>
+    </section>
+
+    <!-- ───────────── BADGES ───────────── -->
+    <section id="badges" class="sg-section">
+      <div class="container">
+        <h2>Badges « fiche machine-outil »</h2>
+        <div class="sg-row">
+          <span class="fm-badge fm-badge--yellow">PRO</span>
+          <span class="fm-badge">STL</span>
+          <span class="fm-badge">3MF</span>
+          <span class="fm-badge">DXF</span>
+          <span class="fm-badge fm-badge--ink">Live</span>
+        </div>
+        <div class="sg-row">
+          <span class="fm-badge fm-badge--spec"><span>Format</span><b>.STL</b></span>
+          <span class="fm-badge fm-badge--spec"><span>Format</span><b>.3MF</b></span>
+          <span class="fm-badge fm-badge--spec"><span>Format</span><b>.DXF</b></span>
+          <span class="fm-badge fm-badge--spec"><span>Épaisseur</span><b>3 mm</b></span>
+          <span class="fm-badge fm-badge--spec"><span>Volume</span><b>38,4 cm³</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── CARTES TARIFS ───────────── -->
+    <section id="tarifs" class="sg-section">
+      <div class="container">
+        <h2>Cartes tarifs</h2>
+        <div class="pricing">
+          <article class="plan fm-card">
+            <h3>Découverte</h3>
+            <p class="plan__pitch">Pour tester sur vos vrais fichiers.</p>
+            <p class="plan__price"><strong>0 €</strong><span>2 analyses / jour</span></p>
+            <ul class="plan__features"><li>Accès aux deux outils</li><li>Aucune installation</li></ul>
+            <div class="plan__cta"><a class="fm-btn fm-btn--ghost" href="#tarifs">Essayer</a></div>
+          </article>
+          <article class="plan fm-card">
+            <h3>Pass Atelier</h3>
+            <p class="plan__pitch">Pour un usage régulier.</p>
+            <p class="plan__price"><strong>9 €</strong><span>/mois par outil</span></p>
+            <ul class="plan__features"><li>Analyses illimitées</li><li>Sans engagement</li></ul>
+            <div class="plan__cta"><a class="fm-btn fm-btn--ghost" href="#tarifs">Souscrire</a></div>
+          </article>
+          <article class="plan fm-card">
+            <h3>Licence à vie</h3>
+            <p class="plan__pitch">Payez une fois.</p>
+            <p class="plan__price"><strong>39 €</strong><span>une fois, par outil</span></p>
+            <ul class="plan__features"><li>Analyses illimitées</li><li class="is-highlight">Rentable dès le 5ᵉ mois</li></ul>
+            <div class="plan__cta"><a class="fm-btn fm-btn--ghost" href="#tarifs">Acheter</a></div>
+          </article>
+          <article class="plan fm-card fm-card--featured plan--featured">
+            <p class="plan__flag fm-badge fm-badge--yellow">Meilleure valeur</p>
+            <h3>Pack Duo <span class="fm-badge fm-badge--yellow">PRO</span></h3>
+            <p class="plan__pitch">SliceQuote + CutQuote DXF.</p>
+            <p class="plan__price"><strong>59 €</strong><span>une fois, les 2 outils</span></p>
+            <ul class="plan__features"><li>Les deux outils</li><li class="is-highlight">Économisez 19 € (−24 %)</li></ul>
+            <div class="plan__cta"><a class="fm-btn" href="#tarifs">Obtenir le Pack Duo</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── ALERTES ───────────── -->
+    <section id="alertes" class="sg-section">
+      <div class="container sg-stack">
+        <h2>Alertes</h2>
+        <div class="fm-alert fm-alert--info" role="note"><span class="fm-alert__title">Info</span><span>2 analyses gratuites restantes aujourd'hui.</span></div>
+        <div class="fm-alert fm-alert--ok" role="status"><span class="fm-alert__title">OK</span><span>Fichier <span class="fm-ext">.DXF</span> analysé : 14 contours détectés.</span></div>
+        <div class="fm-alert fm-alert--warn" role="note"><span class="fm-alert__title">Attention</span><span>Valeur à compléter : <mark class="placeholder">[EMAIL_CONTACT_A_COMPLETER]</mark></span></div>
+        <div class="fm-alert fm-alert--danger" role="alert"><span class="fm-alert__title">Erreur</span><span>Format non pris en charge. Utilisez <span class="fm-ext">.STL</span>, <span class="fm-ext">.3MF</span> ou <span class="fm-ext">.DXF</span>.</span></div>
+        <h3>Détail technique</h3>
+        <pre class="sg-pre">&lt;link rel="stylesheet" href="brand-tokens.css"&gt;
+&lt;button class="fm-btn"&gt;Chiffrer&lt;/button&gt;
+&lt;span class="fm-badge fm-badge--yellow"&gt;PRO&lt;/span&gt;</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__legal">
+      <p>© <span data-year></span> <span data-cfg="legal.publisher"></span> · SIRET <span data-cfg="legal.siret"></span> · <a href="legal.html#mentions-legales">Mentions légales</a></p>
+    </div>
+  </footer>
+</body>
+</html>

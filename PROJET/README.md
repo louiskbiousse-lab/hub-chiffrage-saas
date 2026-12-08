@@ -8,6 +8,7 @@ python3 -m http.server 8080 --directory PROJET   # depuis la racine du dépôt, 
 node PROJET/scripts/check-config.mjs             # contrôles pré-déploiement
 ```
 
+- Charte graphique : `src/styles/brand-tokens.css` (partagé avec SliceQuote et CutQuote DXF) ; aperçu des composants : `styleguide.html`.
 - Tout ce qui est configurable : `src/config/site-config.js` (marque, URLs des apps, tarifs, mentions légales).
 - **Changer la marque** : modifier la seule ligne `brandName`.
 - Déploiement : publier le dossier `PROJET/` tel quel (aucune commande de build).

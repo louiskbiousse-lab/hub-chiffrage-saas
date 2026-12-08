@@ -8,5 +8,7 @@
 
 /src/*
   Cache-Control: public, max-age=3600, must-revalidate
+/src/styles/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

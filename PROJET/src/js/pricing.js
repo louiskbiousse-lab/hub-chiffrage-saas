@@ -11,7 +11,7 @@ export function pricingFacts(cfg) {
   };
 }
 
-const appLinks = (cfg, campaign, className = "btn btn--ghost btn--sm") =>
+const appLinks = (cfg, campaign, className = "fm-btn fm-btn--ghost fm-btn--sm") =>
   Object.entries(cfg.apps).map(([key, app]) =>
     el("a", {
       class: className,
@@ -25,10 +25,10 @@ const appLinks = (cfg, campaign, className = "btn btn--ghost btn--sm") =>
 function duoCta(cfg) {
   const { checkoutUrl } = cfg.pricing.plans.duo;
   if (checkoutUrl) {
-    return el("a", { class: "btn btn--primary", href: checkoutUrl, rel: "noopener", text: "Obtenir le Pack Duo" });
+    return el("a", { class: "fm-btn", href: checkoutUrl, rel: "noopener", text: "Obtenir le Pack Duo" });
   }
   const mail = contactHref(cfg.lead.duoSubject, cfg);
-  if (mail) return el("a", { class: "btn btn--primary", href: mail, text: "Demander le Pack Duo" });
+  if (mail) return el("a", { class: "fm-btn", href: mail, text: "Demander le Pack Duo" });
   return el("p", { class: "contact-pending" }, "Contact : ", withPlaceholders(cfg.legal.email));
 }
 
@@ -53,8 +53,8 @@ export function renderPricing(root, cfg) {
   const cards = Object.entries(plans).map(([key, plan]) =>
     el(
       "article",
-      { class: `plan${key === "duo" ? " plan--featured" : ""}`, "aria-labelledby": `plan-${key}` },
-      key === "duo" ? el("p", { class: "plan__flag", text: "Meilleure valeur" }) : null,
+      { class: `plan fm-card${key === "duo" ? " fm-card--featured plan--featured" : ""}`, "aria-labelledby": `plan-${key}` },
+      key === "duo" ? el("p", { class: "plan__flag fm-badge fm-badge--yellow", text: "Meilleure valeur" }) : null,
       el("h3", { id: `plan-${key}`, text: plan.label }),
       el("p", { class: "plan__pitch", text: plan.pitch }),
       el(
