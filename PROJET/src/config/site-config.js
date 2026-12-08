@@ -14,8 +14,8 @@
  * ============================================================================
  */
 export const siteConfig = {
-  // ── Marque ombrelle PROVISOIRE ── (une seule ligne à modifier) ────────────
-  brandName: "AtelierQuote",
+  // ── Marque ombrelle ── (une seule ligne à modifier) ───────────────────────
+  brandName: "4Makers",
 
   // Suffixe ajouté au <title> et accroche courte (n'embarquent pas la marque)
   brandTagline: "Chiffrage industriel instantané",

@@ -5,24 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mentions légales et CGV</title>
   <meta name="description" content="Mentions légales (LCEN) et conditions générales de vente des services de chiffrage en ligne pour l'impression 3D et la découpe laser.">
-  <meta name="theme-color" content="#0e1217">
+  <meta name="theme-color" content="#F4F4F5">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="src/styles/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="src/styles/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles/brand-tokens.css">
   <link rel="stylesheet" href="src/css/styles.css">
   <script type="module" src="src/js/main.js"></script>
 </head>
-<body data-page="legal">
+<body class="fm-base" data-page="legal">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <svg class="logo__mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22 16 8l8 14z" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linejoin="round"/><path d="M8 22h16" stroke="var(--amber)" stroke-width="2"/></svg>
+        <svg class="logo__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="#FACC15" stroke="#111827" stroke-width="2"/><path d="M7 9v9h8M15 18v6M25 9v15M19 9l6 7" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="square"/></svg>
         <span data-brand></span>
       </a>
       <nav class="nav is-static" aria-label="Navigation">
         <a href="#mentions-legales">Mentions légales</a>
         <a href="#cgv">CGV</a>
-        <a class="btn btn--ghost btn--sm" href="index.html">← Retour au site</a>
+        <a class="fm-btn fm-btn--ghost fm-btn--sm" href="index.html">← Retour au site</a>
       </nav>
     </div>
   </header>

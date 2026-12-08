@@ -40,4 +40,19 @@ pending.length
   : ok("aucun placeholder restant");
 if (!cfg.pricing.plans.duo.checkoutUrl) console.warn("⚠ pricing.plans.duo.checkoutUrl vide : le Pack Duo passe par e-mail");
 
+// 5. Charte 4Makers « Atelier / Labo de fabrication » : tokens, pages et absence de reliquats sombres
+const tokens = readFileSync(join(root, "src/styles/brand-tokens.css"), "utf8");
+const required = { "--fm-bg": "#F4F4F5", "--fm-surface": "#FFFFFF", "--fm-border": "#E4E4E7", "--fm-border-strong": "#111827", "--fm-ink": "#111827", "--fm-ink-soft": "#52525B", "--fm-yellow": "#FACC15", "--fm-yellow-hover": "#EAB308" };
+const badTokens = Object.entries(required).filter(([k, v]) => !new RegExp(`${k}:\\s*${v}`, "i").test(tokens));
+badTokens.length ? badTokens.forEach(([k, v]) => fail(`brand-tokens.css : ${k} devrait valoir ${v}`)) : ok("brand-tokens.css : palette conforme à la charte");
+/font-family:\s*"JetBrains Mono"/.test(tokens) && /font-family:\s*"Inter"/.test(tokens) ? ok("polices JetBrains Mono + Inter auto-hébergées") : fail("@font-face JetBrains Mono / Inter manquants");
+const legacy = walk(root).filter((f) => /\.(html|css|js|svg)$/.test(f) && !f.includes("scripts"))
+  .filter((f) => /#0e1217|#22d3ee|#fbbf24|#121821/i.test(readFileSync(f, "utf8")));
+legacy.length ? legacy.forEach((f) => fail(`reliquat de l'ancien thème sombre dans ${relative(root, f)}`)) : ok("aucun reliquat du thème sombre (cyan / ambre)");
+const external = walk(root).filter((f) => /\.(html|css)$/.test(f)).filter((f) => /(fonts\.googleapis|fonts\.gstatic|@import\s+url\(["']?https?:)/.test(readFileSync(f, "utf8")));
+external.length ? external.forEach((f) => fail(`ressource de police externe dans ${relative(root, f)} (CSP)`)) : ok("aucune police externe (CSP style-src 'self')");
+for (const page of ["index.html", "legal.html", "styleguide.html"]) {
+  readFileSync(join(root, page), "utf8").includes("styles/brand-tokens.css") ? ok(`${page} consomme brand-tokens.css`) : fail(`${page} ne charge pas brand-tokens.css`);
+}
+
 process.exit(failures ? 1 : 0);

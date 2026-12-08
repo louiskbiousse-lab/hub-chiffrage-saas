@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Devis impression 3D et découpe laser en ligne (STL, 3MF, DXF)</title>
   <meta name="description" content="Chiffrez vos pièces imprimées en 3D (STL, 3MF) et vos découpes laser (DXF) en quelques secondes : coût matière, coût machine, devis PDF à votre marque. 2 analyses gratuites par jour.">
-  <meta name="theme-color" content="#0e1217">
+  <meta name="theme-color" content="#F4F4F5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Devis impression 3D et découpe laser en ligne">
   <meta property="og:description" content="Coût matière, coût machine et devis PDF marque blanche depuis vos fichiers STL, 3MF et DXF.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="src/styles/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="src/styles/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles/brand-tokens.css">
   <link rel="stylesheet" href="src/css/styles.css">
   <script type="module" src="src/js/main.js"></script>
 </head>
-<body data-page="home">
+<body class="fm-base" data-page="home">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="#top">
-        <svg class="logo__mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22 16 8l8 14z" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linejoin="round"/><path d="M8 22h16" stroke="var(--amber)" stroke-width="2"/></svg>
+        <svg class="logo__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="#FACC15" stroke="#111827" stroke-width="2"/><path d="M7 9v9h8M15 18v6M25 9v15M19 9l6 7" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="square"/></svg>
         <span data-brand></span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">Menu</button>
@@ -29,22 +32,22 @@
         <a href="#simulateur">Simulateur</a>
         <a href="#tarifs">Tarifs</a>
         <a href="#sur-mesure">Sur-mesure</a>
-        <a class="btn btn--primary btn--sm" href="#outils">Tester gratuitement</a>
+        <a class="fm-btn fm-btn--sm" href="#outils">Tester gratuitement</a>
       </nav>
     </div>
   </header>
 
   <main id="contenu">
     <!-- ───────────── HERO ───────────── -->
-    <section id="top" class="hero">
+    <section id="top" class="hero fm-grid">
       <div class="container hero__grid">
         <div class="hero__copy">
           <p class="eyebrow">Chiffrage industriel · Impression 3D &amp; découpe laser</p>
           <h1>Des devis précis en quelques secondes, directement depuis vos fichiers.</h1>
           <p class="lead">Déposez un STL, un 3MF ou un DXF : le coût matière et le coût machine sont calculés, et le devis PDF sort à votre marque. Sans installation, sans tableur.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary btn--cyan" data-app-href="slicequote" data-campaign="hero" href="#outils" target="_blank" rel="noopener">Chiffrer une pièce 3D <span class="btn__sub">STL · 3MF</span></a>
-            <a class="btn btn--primary btn--amber" data-app-href="cutquote" data-campaign="hero" href="#outils" target="_blank" rel="noopener">Chiffrer une découpe <span class="btn__sub">DXF</span></a>
+            <a class="fm-btn" data-app-href="slicequote" data-campaign="hero" href="#outils" target="_blank" rel="noopener">Chiffrer une pièce 3D <span class="fm-btn__sub">STL · 3MF</span></a>
+            <a class="fm-btn fm-btn--ghost" data-app-href="cutquote" data-campaign="hero" href="#outils" target="_blank" rel="noopener">Chiffrer une découpe <span class="fm-btn__sub">DXF</span></a>
           </div>
           <ul class="proof">
             <li><strong data-cfg="pricing.freeDailyAnalyses"></strong> analyses gratuites par jour</li>
@@ -55,12 +58,12 @@
 
         <div class="hero__visual" aria-hidden="true">
           <p class="hero__caption">Exemple illustratif de devis</p>
-          <figure class="quote quote--cyan">
-            <div class="quote__head"><span class="tag tag--cyan">Impression 3D</span><span class="mono">support-capteur.stl</span></div>
+          <figure class="quote quote--3d fm-card fm-card--soft">
+            <div class="quote__head"><span class="fm-badge">Impression 3D</span><span class="mono">support-capteur<span class="fm-ext">.STL</span></span></div>
             <dl class="quote__rows"><div><dt>Matière</dt><dd class="mono">142 g · 3,20 €</dd></div><div><dt>Machine</dt><dd class="mono">6 h 20 · 9,50 €</dd></div><div class="quote__total"><dt>Total</dt><dd class="mono">12,70 €</dd></div></dl>
           </figure>
-          <figure class="quote quote--amber">
-            <div class="quote__head"><span class="tag tag--amber">Découpe laser</span><span class="mono">flasque-acier.dxf</span></div>
+          <figure class="quote quote--laser fm-card fm-card--soft">
+            <div class="quote__head"><span class="fm-badge fm-badge--yellow">Découpe laser</span><span class="mono">flasque-acier<span class="fm-ext">.DXF</span></span></div>
             <dl class="quote__rows"><div><dt>Matière</dt><dd class="mono">0,18 m² · 14,40 €</dd></div><div><dt>Machine</dt><dd class="mono">11 min · 6,60 €</dd></div><div class="quote__total"><dt>Total</dt><dd class="mono">21,00 €</dd></div></dl>
           </figure>
         </div>
@@ -76,8 +79,8 @@
         </header>
 
         <div class="tools">
-          <article id="slicequote" class="tool tool--cyan" aria-labelledby="slicequote-title">
-            <p class="tag tag--cyan">Impression 3D · STL / 3MF</p>
+          <article id="slicequote" class="tool fm-card fm-card--mark" aria-labelledby="slicequote-title">
+            <p class="fm-badge fm-badge--spec"><span>Impression 3D</span><b>.STL / .3MF</b></p>
             <h3 id="slicequote-title">SliceQuote</h3>
             <p>Chiffrez vos pièces imprimées en 3D : importez un fichier STL ou 3MF, obtenez le coût matière et le coût machine, puis exportez un devis PDF à votre marque.</p>
             <ol class="steps">
@@ -87,13 +90,13 @@
             </ol>
             <p class="tool__for"><strong>Pour :</strong> ateliers d'impression 3D, FabLabs, bureaux d'études, prototypistes.</p>
             <div class="tool__cta">
-              <a class="btn btn--primary btn--cyan" data-app-href="slicequote" data-campaign="tool-section" href="#outils" target="_blank" rel="noopener">Ouvrir SliceQuote</a>
+              <a class="fm-btn" data-app-href="slicequote" data-campaign="tool-section" href="#outils" target="_blank" rel="noopener">Ouvrir SliceQuote</a>
               <span class="muted"><span data-cfg="pricing.freeDailyAnalyses"></span> analyses gratuites / jour</span>
             </div>
           </article>
 
-          <article id="cutquote" class="tool tool--amber" aria-labelledby="cutquote-title">
-            <p class="tag tag--amber">Découpe laser / tôlerie · DXF</p>
+          <article id="cutquote" class="tool fm-card fm-card--mark" aria-labelledby="cutquote-title">
+            <p class="fm-badge fm-badge--spec"><span>Découpe laser</span><b>.DXF</b></p>
             <h3 id="cutquote-title">CutQuote DXF</h3>
             <p>Chiffrez vos découpes laser et pièces de tôlerie : importez un fichier DXF, obtenez le coût matière et le coût machine, puis exportez un devis PDF à votre marque.</p>
             <ol class="steps">
@@ -103,7 +106,7 @@
             </ol>
             <p class="tool__for"><strong>Pour :</strong> ateliers de découpe laser, tôleries, serrureries et chaudronneries.</p>
             <div class="tool__cta">
-              <a class="btn btn--primary btn--amber" data-app-href="cutquote" data-campaign="tool-section" href="#outils" target="_blank" rel="noopener">Ouvrir CutQuote DXF</a>
+              <a class="fm-btn" data-app-href="cutquote" data-campaign="tool-section" href="#outils" target="_blank" rel="noopener">Ouvrir CutQuote DXF</a>
               <span class="muted"><span data-cfg="pricing.freeDailyAnalyses"></span> analyses gratuites / jour</span>
             </div>
           </article>
@@ -124,8 +127,8 @@
             <thead>
               <tr>
                 <th scope="col"><span class="visually-hidden">Critère</span></th>
-                <th scope="col" class="col--cyan">SliceQuote</th>
-                <th scope="col" class="col--amber">CutQuote DXF</th>
+                <th scope="col" class="col--3d">SliceQuote</th>
+                <th scope="col" class="col--laser">CutQuote DXF</th>
               </tr>
             </thead>
             <tbody>
@@ -155,7 +158,7 @@
         </header>
 
         <div class="calc">
-          <form id="calculator" class="calc__form" aria-label="Paramètres du simulateur">
+          <form id="calculator" class="calc__form fm-card" aria-label="Paramètres du simulateur">
             <div class="field">
               <label for="quotes3d">Devis d'impression 3D par semaine <output data-val="quotes3d"></output></label>
               <input id="quotes3d" name="quotes3d" type="range">
@@ -183,7 +186,7 @@
               <div class="kpi"><span class="kpi__label">Gagné par an</span><strong class="kpi__value mono" data-out="hoursPerYear">—</strong></div>
               <div class="kpi kpi--accent"><span class="kpi__label">Temps valorisé par an</span><strong class="kpi__value mono" data-out="valuePerYear">—</strong></div>
               <p class="calc__reco" data-out="recommendation"></p>
-              <a class="btn btn--primary" data-calc-cta href="#tarifs" hidden>Voir les tarifs</a>
+              <a class="fm-btn" data-calc-cta href="#tarifs" hidden>Voir les tarifs</a>
             </div>
           </form>
         </div>
@@ -216,7 +219,7 @@
             <p>Vous voulez relier le chiffrage à votre ERP, à votre CAO ou à votre chaîne de production ? Décrivez-nous votre besoin : nous étudions des intégrations et des règles de calcul adaptées à votre atelier.</p>
           </div>
           <div class="custom__cta">
-            <a class="btn btn--ghost" data-contact-key="subject" href="#sur-mesure">Parler de votre projet</a>
+            <a class="fm-btn fm-btn--ghost" data-contact-key="subject" href="#sur-mesure">Parler de votre projet</a>
           </div>
         </aside>
       </div>

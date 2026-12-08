@@ -1,0 +1,140 @@
+/* ==========================================================================
+   BRAND TOKENS — charte « Atelier / Labo de fabrication » (mode clair)
+   --------------------------------------------------------------------------
+   Fichier AUTONOME, réutilisable tel quel dans le Hub, SliceQuote et
+   CutQuote DXF. Il contient :
+     1. les polices auto-hébergées (JetBrains Mono + Inter, ./fonts/)
+     2. les design tokens (variables CSS préfixées --fm-)
+     3. une base typographique minimale
+     4. les composants de la charte (boutons, badges, cartes, alertes…)
+   Aucune dépendance, aucun appel réseau (compatible CSP style-src 'self').
+   Pour importer ce fichier dans une autre appli : voir DATA/inbox/.
+   RÈGLE STRICTE : tout fond jaune (--fm-yellow) porte du texte noir carbone
+   (--fm-ink). Jamais de texte blanc sur jaune.
+   ========================================================================== */
+
+/* ── 1. Polices (variables, sous-ensemble latin) ───────────────────────────── */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Polices de repli ajustées : limite le décalage de mise en page (CLS) au swap */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Courier New"); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
+
+/* ── 2. Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  /* Couleurs */
+  --fm-bg: #F4F4F5;            /* fond page : gris atelier clair */
+  --fm-surface: #FFFFFF;       /* cartes, tableaux, champs */
+  --fm-border: #E4E4E7;        /* filets discrets */
+  --fm-border-strong: #111827; /* bordures techniques nettes */
+  --fm-ink: #111827;           /* noir carbone : texte principal */
+  --fm-ink-soft: #52525B;      /* texte secondaire */
+  --fm-yellow: #FACC15;        /* accent signalétique */
+  --fm-yellow-hover: #EAB308;
+  --fm-yellow-tint: #FEF9C3;   /* fond très clair pour alertes / placeholders (texte noir) */
+  --fm-ok: #15803D;            /* validation (sur blanc : contraste 5,0:1) */
+  --fm-danger: #B91C1C;
+
+  /* Typographie */
+  --fm-font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fm-font-text: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Forme & rythme */
+  --fm-radius: 2px;            /* angles quasi vifs : esprit fiche technique */
+  --fm-line: 1px;
+  --fm-shadow-hard: 3px 3px 0 var(--fm-ink); /* ombre franche, sans flou */
+  --fm-focus: 0 0 0 3px var(--fm-yellow), 0 0 0 5px var(--fm-ink);
+
+  /* Fond millimétré (1px) : fines lignes tous les 8px, repères tous les 40px */
+  --fm-grid-minor: rgba(17, 24, 39, .045);
+  --fm-grid-major: rgba(17, 24, 39, .08);
+}
+
+/* ── 3. Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body.fm-base, .fm-base {
+  background: var(--fm-bg);
+  color: var(--fm-ink);
+  font: 400 1rem/1.6 var(--fm-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+.fm-mono { font-family: var(--fm-font-mono); font-variant-numeric: tabular-nums; }
+.fm-muted { color: var(--fm-ink-soft); }
+.fm-grid {
+  background-color: var(--fm-bg);
+  background-image:
+    linear-gradient(var(--fm-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fm-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--fm-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fm-grid-minor) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+.fm-focusable:focus-visible, .fm-btn:focus-visible { outline: none; box-shadow: var(--fm-focus); }
+
+/* ── 4. Composants ─────────────────────────────────────────────────────────── */
+/* Boutons : JetBrains Mono, jaune + texte noir (primaire) */
+.fm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: .8rem 1.25rem; min-height: 2.75rem;
+  font: 700 .95rem/1.2 var(--fm-font-mono); letter-spacing: .01em; text-decoration: none;
+  color: var(--fm-ink); background: var(--fm-yellow);
+  border: var(--fm-line) solid var(--fm-border-strong); border-radius: var(--fm-radius);
+  cursor: pointer; transition: background-color .12s, box-shadow .12s, transform .12s;
+}
+.fm-btn:hover { background: var(--fm-yellow-hover); color: var(--fm-ink); box-shadow: var(--fm-shadow-hard); transform: translate(-1px, -1px); }
+.fm-btn:active { transform: none; box-shadow: none; }
+.fm-btn--ghost { background: var(--fm-surface); }
+.fm-btn--ghost:hover { background: var(--fm-surface); }
+.fm-btn--ink { background: var(--fm-ink); color: #fff; }       /* noir : texte blanc autorisé (jamais sur jaune) */
+.fm-btn--ink:hover { background: var(--fm-ink); color: #fff; box-shadow: 3px 3px 0 var(--fm-yellow); }
+.fm-btn--sm { padding: .45rem .85rem; min-height: 2.25rem; font-size: .82rem; }
+.fm-btn[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .fm-btn { transition: none; } .fm-btn:hover { transform: none; } }
+
+/* Badges encadrés façon fiche machine-outil */
+.fm-badge {
+  display: inline-flex; align-items: stretch; vertical-align: middle;
+  font: 700 .72rem/1 var(--fm-font-mono); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--fm-ink); background: var(--fm-surface);
+  border: var(--fm-line) solid var(--fm-border-strong); border-radius: var(--fm-radius);
+  padding: .32rem .5rem;
+}
+.fm-badge--yellow { background: var(--fm-yellow); }            /* ex. PRO */
+.fm-badge--ink { background: var(--fm-ink); color: #fff; }
+.fm-badge--spec { padding: 0; }                                  /* <span class="fm-badge fm-badge--spec"><span>FORMAT</span><b>.STL</b></span> */
+.fm-badge--spec > span { padding: .32rem .5rem; color: var(--fm-ink-soft); border-right: var(--fm-line) solid var(--fm-border-strong); background: var(--fm-bg); }
+.fm-badge--spec > b { padding: .32rem .5rem; font-weight: 700; }
+
+/* Cartes : blanc pur, filet net, repère jaune en tête */
+.fm-card { background: var(--fm-surface); border: var(--fm-line) solid var(--fm-border-strong); border-radius: var(--fm-radius); padding: 1.5rem; }
+.fm-card--soft { border-color: var(--fm-border); }
+.fm-card--mark { border-top: 4px solid var(--fm-yellow); }
+.fm-card--featured { box-shadow: var(--fm-shadow-hard); }
+
+/* Alertes */
+.fm-alert { display: flex; gap: .75rem; padding: .85rem 1rem; background: var(--fm-surface); color: var(--fm-ink); border: var(--fm-line) solid var(--fm-border-strong); border-left-width: 6px; border-radius: var(--fm-radius); font-size: .95rem; }
+.fm-alert > .fm-alert__title { font: 700 .8rem/1.5 var(--fm-font-mono); text-transform: uppercase; letter-spacing: .05em; flex: none; }
+.fm-alert--info { border-left-color: var(--fm-yellow); }
+.fm-alert--warn { background: var(--fm-yellow-tint); border-left-color: var(--fm-yellow-hover); }
+.fm-alert--ok { border-left-color: var(--fm-ok); }
+.fm-alert--danger { border-left-color: var(--fm-danger); }
+
+/* Valeurs techniques : prix, unités, extensions */
+.fm-price { font: 700 2.2rem/1 var(--fm-font-mono); letter-spacing: -.03em; }
+.fm-unit { font: 500 .85em var(--fm-font-mono); color: var(--fm-ink-soft); }
+.fm-ext { font: 700 .9em var(--fm-font-mono); }
+.fm-alert > span:not(.fm-alert__title) { min-width: 0; overflow-wrap: anywhere; }
