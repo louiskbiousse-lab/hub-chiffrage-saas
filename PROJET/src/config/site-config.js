@@ -127,7 +127,7 @@ export const siteConfig = {
     legalStatus: "Entrepreneur Individuel",
     siret: "999 309 834 00011",
     vatMention: "TVA non applicable, art. 293 B du CGI",
-    address: "309 allé de la source, saint prim, 38370",
+    address: "309 Allée de la source, saint prim, 38370",
     // Format international « +CC … » : affiché tel quel, lien tel: dérivé automatiquement
     phone: "+33 7 84 51 89 57",
     email: "contact@pyc-fr.com",
@@ -145,7 +145,7 @@ export const siteConfig = {
     // consommation » dans les CGV (art. L612-1 C. conso. hors champ entre pros).
     b2bOnly: true,
     clientScope:
-      "Offres réservées aux professionnels : entreprises, artisans, auto-entrepreneurs, associations et établissements d'enseignement. Les Services ne sont pas proposés aux consommateurs.",
+      "Offres réservées aux professionnels : entreprises, travailleurs indépendants (artisans, auto-entrepreneurs) et établissements d'enseignement. Les Services ne sont pas proposés aux consommateurs.",
     lastUpdate: "2026-12-08",
   },
 };
