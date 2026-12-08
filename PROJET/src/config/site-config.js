@@ -120,22 +120,32 @@ export const siteConfig = {
     duoSubject: "Commande du Pack Duo",
   },
 
-  // ── Mentions légales (LCEN) & CGV ─────────────────────────────────────────
+  // ── Mentions légales (art. 1-1 LCEN) & CGV ───────────────────────────────
   legal: {
     publisher: "Louis Biousse — Entrepreneur Individuel",
     publisherName: "Louis Biousse",
     legalStatus: "Entrepreneur Individuel",
     siret: "999 309 834 00011",
     vatMention: "TVA non applicable, art. 293 B du CGI",
-    address: "[ADRESSE_POSTALE_A_COMPLETER]",
-    email: "[EMAIL_CONTACT_A_COMPLETER]",
-    // Hébergeur du présent site vitrine (obligatoire, art. 6-III LCEN)
+    address: "309 allé de la source, saint prim, 38370",
+    // Format international « +CC … » : affiché tel quel, lien tel: dérivé automatiquement
+    phone: "+33 7 84 51 89 57",
+    email: "contact@pyc-fr.com",
+    // Hébergeur du présent site vitrine (obligatoire, art. 1-1 LCEN).
+    // Source : Cloudflare Website Terms §15 (en vigueur au 1er août 2025) ;
+    // téléphone « Int'l » publié sur cloudflare.com/overview (vérifiés le 2026-12-08).
     host: {
-      name: "[HEBERGEUR_NOM_A_COMPLETER]",
-      address: "[HEBERGEUR_ADRESSE_A_COMPLETER]",
+      name: "Cloudflare, Inc.",
+      service: "Cloudflare Pages",
+      address: "101 Townsend St., San Francisco, California 94107, États-Unis",
+      phone: "+1 650 319 8930",
     },
-    // Médiateur de la consommation (obligatoire si vente à des consommateurs)
-    mediator: "[MEDIATEUR_CONSOMMATION_A_COMPLETER]",
+    // Positionnement B2B strict : ventes réservées aux professionnels.
+    // true ⇒ pas d'article « rétractation consommateurs » ni « médiateur de la
+    // consommation » dans les CGV (art. L612-1 C. conso. hors champ entre pros).
+    b2bOnly: true,
+    clientScope:
+      "Offres réservées aux professionnels : entreprises, artisans, auto-entrepreneurs, associations et établissements d'enseignement. Les Services ne sont pas proposés aux consommateurs.",
     lastUpdate: "2026-12-08",
   },
 };

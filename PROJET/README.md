@@ -5,7 +5,7 @@ python3 -m http.server 8080 --directory PROJET   # depuis la racine du dépôt, 
 ```
 
 ```bash
-node PROJET/scripts/check-config.mjs             # contrôles pré-déploiement
+node PROJET/scripts/check-config.mjs             # contrôles pré-déploiement (échoue si un placeholder subsiste)
 ```
 
 - Charte graphique : `src/styles/brand-tokens.css` (partagé avec SliceQuote et CutQuote DXF) ; aperçu des composants : `styleguide.html`.

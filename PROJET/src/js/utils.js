@@ -54,6 +54,13 @@ export function contactHref(subject, cfg = siteConfig) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
 
+/** Lien tel: au format RFC 3966 (« +33 7 … » → « tel:+337… »), ou null si invalide / placeholder. */
+export function telHref(phone) {
+  if (!phone || isPlaceholder(phone)) return null;
+  const digits = String(phone).replace(/[\s.()-]/g, "");
+  return /^\+\d{6,15}$/.test(digits) ? `tel:${digits}` : null;
+}
+
 /** Mini-constructeur DOM (textContent uniquement : jamais d'innerHTML). */
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);

@@ -1,5 +1,5 @@
 import { siteConfig as cfg } from "../config/site-config.js";
-import { appUrl, contactHref, formatEUR, getPath, withPlaceholders } from "./utils.js";
+import { appUrl, contactHref, formatEUR, getPath, telHref, withPlaceholders } from "./utils.js";
 
 /**
  * Injecte la configuration dans le DOM statique.
@@ -7,6 +7,8 @@ import { appUrl, contactHref, formatEUR, getPath, withPlaceholders } from "./uti
  *  [data-brand]            → nom de marque
  *  [data-cfg="a.b.c"]      → valeur de config (textContent) ; data-fmt="eur" pour un montant
  *  [data-app-href="key"]   → href vers l'app (UTM) ; data-campaign pour utm_campaign
+ *  [data-tel="a.b.c"]      → lien tel: vers le numéro de la config (texte = numéro affiché)
+ *  [data-b2b-only]         → masqué si legal.b2bOnly n'est pas vrai
  *  [data-contact-key="k"]  → mailto (objet = lead.k de la config), ou placeholder si e-mail non renseigné
  */
 export function applyConfig(root = document) {
@@ -19,6 +21,18 @@ export function applyConfig(root = document) {
     if (value == null) return;
     if (node.dataset.fmt === "eur") node.textContent = formatEUR(value);
     else node.replaceChildren(withPlaceholders(String(value)));
+  });
+
+  root.querySelectorAll("[data-tel]").forEach((node) => {
+    const value = getPath(cfg, node.dataset.tel);
+    const href = telHref(value);
+    if (href) node.href = href;
+    else node.removeAttribute("href");
+    node.replaceChildren(withPlaceholders(String(value ?? "")));
+  });
+
+  root.querySelectorAll("[data-b2b-only]").forEach((node) => {
+    node.hidden = cfg.legal.b2bOnly !== true;
   });
 
   root.querySelectorAll("[data-app-href]").forEach((node) => {

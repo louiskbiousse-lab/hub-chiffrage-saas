@@ -7,8 +7,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { siteConfig: cfg } = await import(pathToFileURL(join(root, "src/config/site-config.js")));
 const { computeSavings } = await import(pathToFileURL(join(root, "src/js/calculator.js")));
-const { findPlaceholders } = await import(pathToFileURL(join(root, "src/js/utils.js")));
+const { findPlaceholders, telHref } = await import(pathToFileURL(join(root, "src/js/utils.js")));
 let failures = 0;
+let warnings = 0;
+const warn = (m) => { warnings++; console.warn(`⚠ ${m}`); };
 const fail = (m) => { failures++; console.error(`✗ ${m}`); };
 const ok = (m) => console.log(`✓ ${m}`);
 
@@ -33,12 +35,46 @@ duo.price < 2 * lifetime.price ? ok("Pack Duo moins cher que 2 licences") : fail
 const r = computeSavings(cfg.calculator.defaults, cfg);
 Math.abs(r.hoursPerWeek - 22 * 20 / 60) < 1e-9 ? ok(`simulateur : ${r.hoursPerWeek.toFixed(2)} h/semaine`) : fail("simulateur : résultat inattendu");
 
-// 4. Placeholders restants (avertissement, pas une erreur)
+// 4. Placeholders restants : bloquants pour la mise en production
 const pending = findPlaceholders(cfg);
 pending.length
-  ? (console.warn(`⚠ ${pending.length} placeholder(s) à compléter avant mise en production :`), pending.forEach((p) => console.warn(`   • ${p.path} = ${p.value}`)))
+  ? pending.forEach((p) => fail(`placeholder à compléter : ${p.path} = ${p.value}`))
   : ok("aucun placeholder restant");
-if (!cfg.pricing.plans.duo.checkoutUrl) console.warn("⚠ pricing.plans.duo.checkoutUrl vide : le Pack Duo passe par e-mail");
+const { checkoutUrl } = cfg.pricing.plans.duo;
+if (checkoutUrl && !/^https:\/\//.test(checkoutUrl)) fail("pricing.plans.duo.checkoutUrl doit être une URL https://");
+else if (checkoutUrl) ok("Pack Duo : paiement en ligne (checkoutUrl)");
+else if (findPlaceholders(cfg.legal).some((p) => p.path === "email")) warn("Pack Duo : ni checkoutUrl ni e-mail de contact, le bouton n'a pas de cible");
+else ok(`Pack Duo : commande par e-mail (${cfg.legal.email}) tant que checkoutUrl est vide`);
+
+// 4 bis. Mentions légales (art. 1-1 LCEN) et positionnement commercial
+const { legal } = cfg;
+const filled = (v) => typeof v === "string" && v.trim().length > 0;
+const missing = ["publisher", "publisherName", "siret", "vatMention", "address", "phone", "email", "host.name", "host.address", "host.phone"]
+  .filter((k) => !filled(k.split(".").reduce((o, x) => o?.[x], legal)));
+missing.length ? missing.forEach((k) => fail(`legal.${k} manquant (mention obligatoire)`)) : ok("éditeur et hébergeur complets (identité, adresse, téléphone, e-mail)");
+for (const k of ["phone", "host.phone"]) {
+  const v = k.split(".").reduce((o, x) => o?.[x], legal);
+  telHref(v) ? ok(`legal.${k} au format international (${v} → ${telHref(v)})`) : fail(`legal.${k} invalide : « ${v} » (attendu « +CC … »)`);
+}
+/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(legal.email) ? ok(`legal.email valide (${legal.email})`) : fail(`legal.email invalide : ${legal.email}`);
+/^\d{3} \d{3} \d{3} \d{5}$/.test(legal.siret) ? ok("SIRET au format 14 chiffres") : fail(`SIRET mal formé : ${legal.siret}`);
+const legalJs = readFileSync(join(root, "src/js/legal.js"), "utf8");
+/6-III/.test(legalJs) || /6-III/.test(readFileSync(join(root, "src/config/site-config.js"), "utf8"))
+  ? fail("référence obsolète à l'art. 6-III LCEN (remplacée par l'art. 1-1 depuis la loi SREN)")
+  : ok("référence LCEN à jour (art. 1-1)");
+if (legal.b2bOnly === true) {
+  "mediator" in legal ? fail("legal.mediator présent alors que b2bOnly = true (médiateur sans objet en B2B strict)") : ok("B2B strict : aucun médiateur de la consommation déclaré");
+  filled(legal.clientScope) && /professionnel/i.test(legal.clientScope) ? ok("B2B strict : mention « réservé aux professionnels » renseignée") : fail("legal.clientScope manquant ou sans mention des professionnels");
+  /data-b2b-only/.test(readFileSync(join(root, "index.html"), "utf8")) && /data-cfg="legal\.clientScope"/.test(readFileSync(join(root, "index.html"), "utf8"))
+    ? ok("B2B strict : mention affichée sur la grille tarifaire (index.html)")
+    : fail("B2B strict : mention absente de la grille tarifaire (index.html)");
+  /b2b\s*\?\s*null/.test(legalJs) ? ok("B2B strict : articles rétractation et médiation retirés des CGV") : fail("B2B strict : legal.js ne retire pas les articles consommateurs");
+} else {
+  filled(legal.mediator) ? ok("médiateur de la consommation renseigné") : fail("vente aux consommateurs : legal.mediator obligatoire (art. L612-1 C. conso.)");
+}
+for (const page of ["index.html", "legal.html"]) {
+  /data-tel="legal\.phone"/.test(readFileSync(join(root, page), "utf8")) ? ok(`${page} : téléphone éditeur en pied de page`) : fail(`${page} : téléphone éditeur absent du pied de page`);
+}
 
 // 5. Charte 4Makers « Atelier / Labo de fabrication » : tokens, pages et absence de reliquats sombres
 const tokens = readFileSync(join(root, "src/styles/brand-tokens.css"), "utf8");
@@ -55,4 +91,5 @@ for (const page of ["index.html", "legal.html", "styleguide.html"]) {
   readFileSync(join(root, page), "utf8").includes("styles/brand-tokens.css") ? ok(`${page} consomme brand-tokens.css`) : fail(`${page} ne charge pas brand-tokens.css`);
 }
 
+console.log(failures || warnings ? `\n${failures} erreur(s), ${warnings} avertissement(s)` : "\n✓ Prêt pour la production : 0 erreur, 0 avertissement");
 process.exit(failures ? 1 : 0);
