@@ -1,0 +1,141 @@
+/**
+ * ============================================================================
+ *  SITE-CONFIG — source unique de vérité du site vitrine
+ * ============================================================================
+ *  Tout ce qui est « configurable » vit ICI et nulle part ailleurs :
+ *  marque, URLs des applications, tarifs, mentions légales, paramètres du
+ *  simulateur. Le HTML, le CSS et les modules JS n'embarquent aucune de ces
+ *  valeurs en dur (elles sont injectées au chargement).
+ *
+ *  ► CHANGER LE NOM DE MARQUE : modifier UNIQUEMENT la ligne `brandName`.
+ *  ► Les valeurs « [XXX_A_COMPLETER] » sont des placeholders explicites :
+ *    ils s'affichent surlignés sur le site et sont listés par
+ *    `node PROJET/scripts/check-config.mjs` tant qu'ils ne sont pas remplis.
+ * ============================================================================
+ */
+export const siteConfig = {
+  // ── Marque ombrelle PROVISOIRE ── (une seule ligne à modifier) ────────────
+  brandName: "AtelierQuote",
+
+  // Suffixe ajouté au <title> et accroche courte (n'embarquent pas la marque)
+  brandTagline: "Chiffrage industriel instantané",
+
+  // ── Applications en production (Railway) ──────────────────────────────────
+  apps: {
+    slicequote: {
+      name: "SliceQuote",
+      url: "https://slicequote-saas-production.up.railway.app",
+      process: "Impression 3D",
+      formats: ["STL", "3MF"],
+    },
+    cutquote: {
+      name: "CutQuote DXF",
+      url: "https://energetic-learning-production-14078724.up.railway.app",
+      process: "Découpe laser / tôlerie",
+      formats: ["DXF"],
+    },
+  },
+
+  // Paramètres UTM ajoutés aux liens sortants vers les applications
+  tracking: { utmSource: "hub", utmMedium: "vitrine" },
+
+  // ── Tarification (modèle Freemium commun aux deux outils) ─────────────────
+  pricing: {
+    currency: "EUR",
+    locale: "fr-FR",
+    freeDailyAnalyses: 2,
+    plans: {
+      free: {
+        label: "Gratuit",
+        price: 0,
+        unit: "",
+        pitch: "Pour tester sur vos vrais fichiers.",
+        features: [
+          "2 analyses gratuites par jour",
+          "Accès à SliceQuote et CutQuote DXF",
+          "Aucune installation",
+        ],
+      },
+      pass: {
+        label: "Pass Atelier",
+        price: 9,
+        unit: "/mois par outil",
+        pitch: "Pour un usage régulier, sans immobiliser de budget.",
+        features: [
+          "Analyses illimitées",
+          "Abonnement mensuel, résiliable à tout moment",
+          "Export PDF marque blanche",
+        ],
+      },
+      lifetime: {
+        label: "Licence à vie",
+        price: 39,
+        unit: "une fois, par outil",
+        pitch: "Pour payer une fois et oublier l'abonnement.",
+        features: [
+          "Analyses illimitées",
+          "Paiement unique, sans abonnement",
+          "Export PDF marque blanche",
+        ],
+      },
+      duo: {
+        label: "Pack Duo",
+        price: 59,
+        unit: "une fois, les 2 outils",
+        pitch: "SliceQuote + CutQuote DXF pour un atelier polyvalent.",
+        features: [
+          "SliceQuote et CutQuote DXF",
+          "Analyses illimitées sur les deux outils",
+          "Paiement unique, sans abonnement",
+        ],
+        // URL de paiement du Pack Duo (ex. Stripe Payment Link). Tant qu'elle est
+        // vide, le bouton bascule sur une demande par e-mail.
+        checkoutUrl: "",
+      },
+    },
+  },
+
+  // ── Simulateur de temps gagné ─────────────────────────────────────────────
+  calculator: {
+    weeksPerYear: 46, // semaines travaillées par an
+    defaults: {
+      quotes3d: 10, // devis impression 3D / semaine
+      quotesLaser: 10, // devis découpe laser / semaine
+      minutesManual: 25, // minutes par devis, méthode actuelle
+      minutesWithTool: 3, // minutes par devis avec l'outil
+      hourlyRate: 50, // € / heure (temps valorisé)
+    },
+    bounds: {
+      quotes3d: { min: 0, max: 100, step: 1 },
+      quotesLaser: { min: 0, max: 100, step: 1 },
+      minutesManual: { min: 5, max: 90, step: 1 },
+      minutesWithTool: { min: 1, max: 15, step: 1 },
+      hourlyRate: { min: 20, max: 150, step: 5 },
+    },
+  },
+
+  // ── Prospection B2B (encart « sur-mesure ») ───────────────────────────────
+  lead: {
+    subject: "Projet d'automatisation / chiffrage sur-mesure",
+    duoSubject: "Commande du Pack Duo",
+  },
+
+  // ── Mentions légales (LCEN) & CGV ─────────────────────────────────────────
+  legal: {
+    publisher: "Louis Biousse — Entrepreneur Individuel",
+    publisherName: "Louis Biousse",
+    legalStatus: "Entrepreneur Individuel",
+    siret: "999 309 834 00011",
+    vatMention: "TVA non applicable, art. 293 B du CGI",
+    address: "[ADRESSE_POSTALE_A_COMPLETER]",
+    email: "[EMAIL_CONTACT_A_COMPLETER]",
+    // Hébergeur du présent site vitrine (obligatoire, art. 6-III LCEN)
+    host: {
+      name: "[HEBERGEUR_NOM_A_COMPLETER]",
+      address: "[HEBERGEUR_ADRESSE_A_COMPLETER]",
+    },
+    // Médiateur de la consommation (obligatoire si vente à des consommateurs)
+    mediator: "[MEDIATEUR_CONSOMMATION_A_COMPLETER]",
+    lastUpdate: "2026-12-08",
+  },
+};
