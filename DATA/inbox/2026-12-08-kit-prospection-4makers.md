@@ -84,7 +84,7 @@ Vous ne souhaitez plus recevoir de message de ma part ? Répondez « stop », je
 >
 > {Signature}
 
-### Message LinkedIn / DM (≈ 230 caractères)
+### Message LinkedIn / DM (< 260 caractères)
 
 > Bonjour {Prénom}, j'ai créé SliceQuote : on dépose un .STL ou .3MF et le devis d'impression 3D sort en quelques secondes, PDF à vos couleurs. 2 analyses gratuites/jour. Ça vous dirait de le tester sur un vrai fichier client ?
 
@@ -134,7 +134,7 @@ Vous ne souhaitez plus recevoir de message de ma part ? Répondez « stop », je
 >
 > {Signature}
 
-### Message LinkedIn / DM (≈ 220 caractères)
+### Message LinkedIn / DM (< 260 caractères)
 
 > Bonjour {Prénom}, je développe CutQuote DXF : un chiffrage de découpe laser / tôlerie à partir du .DXF, en ligne, PDF à l'en-tête de l'atelier. 2 analyses gratuites par jour. Je cherche des retours d'ateliers : partant pour un test ?
 
@@ -186,7 +186,7 @@ Vous ne souhaitez plus recevoir de message de ma part ? Répondez « stop », je
 >
 > {Signature}
 
-### Message LinkedIn / DM (≈ 235 caractères)
+### Message LinkedIn / DM (< 260 caractères)
 
 > Bonjour {Prénom}, 4Makers réunit 2 outils en ligne de devis : impression 3D (.STL) et découpe laser (.DXF). Pack Duo à 59 € en paiement unique, sans installation, 2 analyses gratuites/jour pour tester. Utile pour votre FabLab ou vos élèves ?
 
