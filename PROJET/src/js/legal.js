@@ -86,7 +86,7 @@ export function renderLegal(root, cfg) {
       "Objet, éditeur et clientèle",
       p(`Les présentes CGV régissent la vente des accès payants aux services en ligne ${sq} et ${cq} (les « Services »), édités par ${legal.publisher}, SIRET ${legal.siret}.`),
       b2b
-        ? p("Elles s'appliquent exclusivement aux ventes conclues avec des professionnels, au sens de l'article liminaire du Code de la consommation, agissant à des fins entrant dans le cadre de leur activité commerciale, industrielle, artisanale, libérale ou agricole (entreprises, artisans, auto-entrepreneurs), ainsi qu'aux associations, aux établissements d'enseignement et aux personnes morales de droit public agissant pour les besoins de leur activité. Lors de la commande, l'acheteur déclare agir en qualité de professionnel et communique son numéro SIRET ou un identifiant équivalent. Les Services ne sont pas proposés aux consommateurs ; toute commande passée par un consommateur pourra être annulée et remboursée.")
+        ? p("Elles s'appliquent exclusivement aux ventes conclues avec des professionnels, au sens de l'article liminaire du Code de la consommation, agissant à des fins entrant dans le cadre de leur activité commerciale, industrielle, artisanale, libérale ou agricole (entreprises, travailleurs indépendants tels qu'artisans et auto-entrepreneurs), ainsi qu'aux établissements d'enseignement, publics ou privés, agissant pour les besoins de leur activité. Lors de la commande, l'acheteur déclare agir en qualité de professionnel et communique son numéro SIRET ou un identifiant équivalent. Les Services ne sont pas proposés aux consommateurs ; toute commande passée par un consommateur pourra être annulée et remboursée.")
         : p("Elles s'adressent en priorité aux professionnels ; des dispositions spécifiques aux consommateurs figurent ci-dessous."),
       b2b ? p("Les dispositions du Code de la consommation relatives au droit de rétractation et à la médiation de la consommation ne sont pas applicables aux présentes CGV.") : null,
     ],
@@ -107,6 +107,7 @@ export function renderLegal(root, cfg) {
     [
       "Commande et paiement",
       p("La commande est conclue au paiement. Le règlement s'effectue en ligne par carte bancaire via le prestataire de paiement sécurisé Stripe ; l'éditeur n'a pas accès aux données complètes de votre carte. L'accès aux fonctionnalités payantes est ouvert dès validation du paiement."),
+      p("Conformément à l'article L441-10 du Code de commerce, tout retard de paiement entraîne de plein droit, sans qu'un rappel soit nécessaire, l'application de pénalités de retard calculées à compter du jour suivant la date de règlement, au taux appliqué par la Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10 points de pourcentage. Tout professionnel en situation de retard de paiement est en outre de plein droit débiteur d'une indemnité forfaitaire pour frais de recouvrement de 40 € (art. D441-5 du Code de commerce) ; lorsque les frais de recouvrement exposés sont supérieurs, une indemnisation complémentaire peut être demandée sur justification."),
     ],
     [
       "Pass Atelier : durée et résiliation",
